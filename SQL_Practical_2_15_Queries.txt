@@ -59,61 +59,61 @@ Note: Nisha's Designation is NULL, as specified. The sample INSERT statement use
 Question 1: Write a query to list the names of employees in descending order.
 
 SELECT Name
-FROM Employee
+FROM info
 ORDER BY Name DESC;
 
 Question 2: Write a query to display the maximum salary and minimum salary of employees.
 SELECT
     MAX(Salary) AS Maximum_Salary,
     MIN(Salary) AS Minimum_Salary
-FROM Employee;
+FROM info;
 
 
 Question 3: Write a query to count the number of employees earning more than 25,000.
 SELECT COUNT(*) AS Employee_Count
-FROM Employee
+FROM info
 WHERE Salary > 25000;
 
 Question 4: Write a query to display the designations where the number of employees is greater than or equal to 2.
 SELECT Designation, COUNT(*) AS Employee_Count
-FROM Employee
+FROM info
 GROUP BY Designation
 HAVING COUNT(*) >= 2;
 
 Question 5: Write a query to display the sum of salaries of employees, grouped by designation.
 SELECT Designation, SUM(Salary) AS Total_Salary
-FROM Employee
+FROM info
 GROUP BY Designation;
 
 Question 6: Write a query to display the names of different cities from the Employee table, with each city appearing only once.
 SELECT DISTINCT City
-FROM Employee;
+FROM info;
 
 Question 7: Write a query to display the details of all employees whose salary is between 25,000 and 33,000.
 SELECT *
-FROM Employee
+FROM info
 WHERE Salary BETWEEN 25000 AND 33000;
 
 Question 8: Write a query to display the names and salaries of employees whose salary is above 30,000 and whose gender is not male.
 SELECT Name, Salary
-FROM Employee
+FROM info
 WHERE Salary > 30000
   AND Gender <> 'Male';
 
 Question 9: Write a query to display the salaries of all employees.
 SELECT Name, Salary
-FROM Employee;
+FROM info;
 
 Question 10: Write a query to display the maximum salary of employees in each designation.
 SELECT Designation, MAX(Salary) AS Maximum_Salary
-FROM Employee
+FROM info
 GROUP BY Designation;
 
 Question 11: Write a query to display the name and respective department name of each employee whose salary is more than 30,000.
-Assuming Employee.EMP_ID matches Department.EMP_ID, use:
+Assuming info.EMP_ID matches Dept.EMP_ID, use:
 
 SELECT E.Name, D.DEPTNAME
-FROM Employee E
+FROM info E
 JOIN DEPT D
     ON E.EMP_ID = D.EMPID
 WHERE E.Salary > 30000;
@@ -126,9 +126,9 @@ JOIN DEPT D
 
 Question 13: Write a query to display the department name and sum of salaries, grouped by designation, from the Info and Deptu tables, in ascending order of the sum of salary.
 
-SELECT D.DEPTNAME, E.Designation,
+SELECT Dept.DEPTNAME, info.Designation,
        SUM(E.Salary) AS Total_Salary
-FROM Employee E
+FROM info E
 JOIN DEPT D
     ON E.EMP_ID = D.EMPID
 GROUP BY D.DEPTNAME, E.Designation
@@ -137,10 +137,10 @@ ORDER BY Total_Salary ASC;
 Question 14: Write a query to display the number of employees in the Info table.
 
 SELECT COUNT(*) AS Total_Employees
-FROM Employee;
+FROM info;
 
 Question 15: Write a query to display the maximum salary of male employees from the Info table.
 
 SELECT MAX(Salary) AS Maximum_Salary
-FROM Employee
+FROM info
 WHERE Gender = 'Male';
